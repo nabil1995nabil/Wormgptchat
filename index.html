@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WormGPT AI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+    <div class="morocco-top-bar">
+        <div class="morocco-star"></div>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+        <button id="newChatBtn">💬 محادثة جديدة</button>
+        
+        <div class="history-list" id="historyList"></div>
+
+        <div class="sidebar-footer">
+            <button id="settingsBtn" class="settings-btn" title="الإعدادات">⚙️</button>
+            
+            <div class="user-profile" id="userProfile">
+                <span class="user-name" id="userName">تسجيل الدخول</span>
+                <div class="user-avatar-container">
+                    <img src="https://via.placeholder.com/32" alt="صورة الحساب" class="user-avatar" id="userAvatar">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="chat-container">
+        <header>
+            <button id="menuBtn">☰</button>
+            
+            <div class="model-select-container">
+                <button id="modelSelectBtn" class="model-select-btn">
+                    <span id="selectedModelText">Flash 2.5</span> <span class="arrow-icon">▼</span>
+                </button>
+                
+                <div class="model-dropdown" id="modelDropdown">
+                    <div class="dropdown-section">
+                        <div class="model-option active" data-model="gemini-2.5-flash">
+                            <div class="option-info">
+                                <span class="option-title">Flash 2.5</span>
+                                <span class="option-desc">الإصدار المستقر القياسي</span>
+                            </div>
+                            <span class="check-icon">✓</span>
+                        </div>
+                        <div class="model-option" data-model="gemini-1.5-flash-lite">
+                            <div class="option-info">
+                                <span class="option-title">3.1 Flash-Lite</span>
+                                <span class="option-desc">أسرع الإجابات</span>
+                            </div>
+                            <span class="check-icon">✓</span>
+                        </div>
+                        <div class="model-option" data-model="gemini-1.5-flash">
+                            <div class="option-info">
+                                <span class="option-title">3.5 Flash</span>
+                                <span class="option-desc">مساعدة متكاملة</span>
+                            </div>
+                            <span class="check-icon">✓</span>
+                        </div>
+                        <div class="model-option" data-model="gemini-1.5-pro">
+                            <div class="option-info">
+                                <span class="option-title">3.1 Pro</span>
+                                <span class="option-desc">الرياضيات والبرمجة المتقدمة</span>
+                            </div>
+                            <span class="check-icon">✓</span>
+                        </div>
+                    </div>
+                    
+                    <hr class="dropdown-divider">
+                    
+                    <div class="dropdown-section">
+                        <div class="thinking-header">
+                            <span>🧠 مستوى التفكير</span>
+                        </div>
+                        <div class="thinking-option" data-thinking="normal">
+                            <div class="option-info">
+                                <span class="option-title">عادي</span>
+                                <span class="option-desc">الأفضل لمعظم الأسئلة</span>
+                            </div>
+                            <span class="check-icon">✓</span>
+                        </div>
+                        <div class="thinking-option active" data-thinking="deep">
+                            <div class="option-info">
+                                <span class="option-title">موسع</span>
+                                <span class="option-desc">حل المشاكل المعقدة</span>
+                            </div>
+                            <span class="check-icon">✓</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="topNewChatBtn" title="محادثة جديدة">🖋️</button>
+        </header>
+
+        <div class="chat-box" id="chatBox">
+            <div class="message ai-message">مرحباً يا نبيل! كيف يمكنني مساعدتك اليوم؟ يمكنك إرسال نصوص، صور، ملفات، أو طلبي لتوليد صور وموسيقى مثل: "اصنع صورة لأسد في الفضاء" أو "توليد موسيقى حماسية سايبربانك".</div>
+        </div>
+
+        <button id="scrollToBottomBtn" class="scroll-to-bottom-btn" title="النزول للأسفل">⬇</button>
+
+        <div id="imagePreviewContainer" style="display: none;">
+            <img id="imagePreview" src="" alt="معاينة">
+            <button id="removeImgBtn">✕</button>
+        </div>
+
+        <div class="bottom-glow-container">
+            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+            <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display: none;">
+            <input type="file" id="docFileInput" accept=".txt,.js,.html,.css,.json,.py,.docx,.pdf" style="display: none;">
+            
+            <div class="input-wrapper">
+                <div class="plus-menu-container">
+                    <button id="plusBtn">➕</button>
+                    
+                    <div class="plus-dropdown" id="plusDropdown">
+                        <div class="horizontal-attachments">
+                            <div class="attach-item" id="chooseImgBtn">
+                                <div class="icon-circle img-bg">🖼️</div>
+                                <span>الصور</span>
+                            </div>
+                            <div class="attach-item" id="chooseCamBtn">
+                                <div class="icon-circle cam-bg">📸</div>
+                                <span>الكاميرا</span>
+                            </div>
+                            <div class="attach-item" id="chooseDocBtn">
+                                <div class="icon-circle file-bg">📄</div>
+                                <span>الملفات</span>
+                            </div>
+                        </div>
+                        
+                        <hr class="menu-divider">
+                        
+                        <div class="vertical-features">
+                            <div class="feature-item" id="chooseMusicBtn">
+                                <span class="feature-icon">🎵</span>
+                                <div class="feature-text">
+                                    <strong>توليد موسيقى بالذكاء الاصطناعي</strong>
+                                    <p>إنشاء نغمات ومقاطع صوتية حماسية</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="stopBtn" style="display: none;">◻️</button>
+                
+                <input type="text" id="userInput" placeholder="اكتب سؤالك، ارفق صورة أو ملف..." autocomplete="off">
+                
+                <button id="sendBtn">➡️</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="imageModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); z-index: 9999; justify-content: center; align-items: center; flex-direction: column;">
+        <span id="closeModalBtn" style="position: absolute; top: 20px; right: 30px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer; user-select: none;">&times;</span>
+        <img id="modalTargetImg" style="max-width: 90%; max-height: 75%; border-radius: 8px; box-shadow: 0 0 25px rgba(255, 255, 255, 0.15); object-fit: contain;">
+        <button id="modalDownloadBtn" style="margin-top: 25px; background: #28a745; color: #fff; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">📥 تحميل الصورة بالدقة الكاملة</button>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
